@@ -1,5 +1,3 @@
 package first.robot.mechanisms.swerve;
 
-public class Swerve implements Mechanism {
-    
-}
+public class Swerve implements Mechanism  {}

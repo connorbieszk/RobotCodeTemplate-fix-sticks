@@ -1,0 +1,11 @@
+{
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "postCreateCommand": "cd /opt && wget 'https://github.com/wpilibsuite/vscode-wpilib/releases/download/v2027.0.0-alpha-8/vscode-wpilib-2027.0.0-alpha-8.vsix'",
+  "features": {
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["/opt/vscode-wpilib-2027.0.0-alpha-8.vsix", "redhat.java", "vscjava.vscode-java-debug", "vscjava.vscode-java-dependency", "ms-vscode.cpptools"]
+    }
+  }
+}
