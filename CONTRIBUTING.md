@@ -16,6 +16,7 @@
     - [PRs](#prs)
         - [Emergency PRs](#emergency-prs--robot-code-only-)
  - [Branches and Forks](#branches-and-forks)
+ - [AI](#ai)
 
 ## Preamble
 This document is a guide on how to properly contribute to the project.
@@ -164,3 +165,34 @@ Branch names should be in the format of:
 {Label}/{Main-Idea}
 ```
 *(Example: `bug/fix-climber-null-return` or `enhancement/add-auto-align` — avoid spaces in Git branch names)*
+
+## AI
+GenAI _can_ be used, however, the following conditions must be met:
+ - AI does not write the majority of the code in any commit
+ - Any code that is written by AI must have a single line comment, and must include the model
+```java
+// Method was written by Gemini 4 Neon
+/**
+ * Calculates the target flywheel velocity based on distance to the speaker.
+ *
+ * @param distanceMeters distance from the robot to the target in meters
+ * @return target flywheel speed in rotations per second (RPS)
+ */
+public double calculateShooterSpeed(double distanceMeters) {
+  // ...
+}
+```
+```java
+// Apply a deadband to prevent joystick drift from moving the drivetrain
+if (Math.abs(speed) < 0.05) { // This if statement was written by ChatGPT Astra
+  speed = 0.0;
+}
+
+```
+ - Documentation __must__ be written by hand
+   - Documentation can be refactored by a model, but must also have the disclaimer
+      - An example can be found at the bottom of this document
+ - AI can be used to help search documentation and other code
+   - When AI assists in explaining, or finding documentation, but code is written by hand still, no disclaimer is required
+
+> Disclaimer: This document was written by a person (@connorb923), but was refactored by a LLM (Gemini 4 Neon) to fix errors/improve clarity.
