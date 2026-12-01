@@ -63,12 +63,13 @@ __Formatting Rules:__
 Every class, public/protected method, and complex piece of logic needs comments.
 
 #### Javadocs (Classes/Methods)
-Every visible class, interface, and non-trivial method must have a Javadoc comment (`/** ... */` or `///`) placed directly above its declaration. This allows VSCode to show helpful tooltips when hovering over methods in other files.
+Every visible class, interface, and every method must have a Javadoc comment (`/** ... */` ) placed directly above its declaration. This allows VSCode to show helpful tooltips when hovering over methods in other files.
 
 - Start with a brief **summary fragment** (a noun or verb phrase, not a full sentence, ending with a period) describing **what** the class or method does (e.g., `Calculates the target flywheel velocity.`)
 - Include block tags in the strict order: `@param`, `@return`, `@throws`, `@deprecated`
 - Explain units (meters, radians, volts, etc.) in `@param` and `@return` descriptions when applicable
 - Trivial getters, setters, and `@Override` methods do not need Javadocs unless their behavior isn't obvious
+  - For `@Override` methods, the original method must have Javadoc comments, and it's expected behaviour must not be changed, in order to skip the comment
 
 Example:
 ```java
@@ -169,6 +170,7 @@ Branch names should be in the format of:
 ## AI
 GenAI _can_ be used, however, the following conditions must be met:
  - AI does not write the majority of the code in any commit
+ - Code written by an AI must be understood, and reviewed, by the author of the PR.
  - Any code that is written by AI must have a single line comment, and must include the model
 ```java
 // Method was written by Gemini 4 Neon
